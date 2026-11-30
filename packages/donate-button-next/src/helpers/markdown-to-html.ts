@@ -1,5 +1,20 @@
+// Raw HTML in the source renders as text. `"` stays unescaped because the link
+// title syntax uses it, and the only attribute we emit (href) cannot contain it.
+const escapeHtml = (text: string) =>
+	text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// Browsers ignore ASCII whitespace and control characters when reading a scheme
+const isSafeHref = (href: string) => {
+	const scheme = /^([a-z][\d+.a-z-]*):/i.exec(
+		href.replace(/[\u0000-\u0020\u007F]/g, '')
+	);
+	return (
+		!scheme || ['http', 'https', 'mailto'].includes(scheme[1].toLowerCase())
+	);
+};
+
 export const mdToHtml = (md: string): string => {
-	let html = md;
+	let html = escapeHtml(md);
 
 	// Parse headings
 	html = html
@@ -10,7 +25,8 @@ export const mdToHtml = (md: string): string => {
 	// Parse links
 	html = html.replace(
 		/\[([^\]]+)]\(([^)"]+)("(.+)")?\)/g,
-		'<a href="$2">$1</a>'
+		(_match: string, text: string, href: string) =>
+			isSafeHref(href) ? `<a href="${href}">${text}</a>` : text
 	);
 
 	// Parse font styles
