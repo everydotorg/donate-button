@@ -1,5 +1,6 @@
+/* eslint-disable no-script-url */
 import test from 'ava';
-import {mdToHtml} from './markdown-to-html';
+import {mdToHtml} from 'src/helpers/markdown-to-html';
 
 for (const source of [
 	'<img src=x onerror=alert(1)>',

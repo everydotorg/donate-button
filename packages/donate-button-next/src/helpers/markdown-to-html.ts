@@ -6,6 +6,7 @@ const escapeHtml = (text: string) =>
 // Browsers ignore ASCII whitespace and control characters when reading a scheme
 const isSafeHref = (href: string) => {
 	const scheme = /^([a-z][\d+.a-z-]*):/i.exec(
+		// eslint-disable-next-line no-control-regex
 		href.replace(/[\u0000-\u0020\u007F]/g, '')
 	);
 	return (
