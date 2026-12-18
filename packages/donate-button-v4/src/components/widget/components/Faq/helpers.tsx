@@ -53,7 +53,7 @@ export function getNfgDisclaimer(nonprofit: Nonprofit) {
 		return (
 			<p>
 				{nonprofit.name} has not added bank deposit info to Every.org yet, so we
-				currently grant to them through Network for Good, who charges a 2.25%
+				currently grant to them through For Good, who charges a 1.5%
 				disbursement fee.
 			</p>
 		);
