@@ -36,7 +36,7 @@ export function getDisbursementDescription(nonprofit: Nonprofit) {
 			grant to {nonprofit.name} on a{' '}
 			<a
 				className={faqLinkCss}
-				href="https://networkforgood.zendesk.com/hc/en-us/articles/115006168307-How-does-my-organization-get-paid-"
+				href="https://www.every.org/disbursements#timing"
 			>
 				monthly basis
 			</a>
