@@ -32,11 +32,11 @@ export function getDisbursementDescription(nonprofit: Nonprofit) {
 
 	return (
 		<span>
-			We then partner with {isPayPal ? 'PayPal Grants' : 'Network for Good'} to
-			grant to {nonprofit.name} on a{' '}
+			We then partner with {isPayPal ? 'PayPal Grants' : 'For Good'} to grant to{' '}
+			{nonprofit.name} on a{' '}
 			<a
 				className={faqLinkCss}
-				href="https://networkforgood.zendesk.com/hc/en-us/articles/115006168307-How-does-my-organization-get-paid-"
+				href="https://www.every.org/disbursements#timing"
 			>
 				monthly basis
 			</a>
@@ -53,7 +53,7 @@ export function getNfgDisclaimer(nonprofit: Nonprofit) {
 		return (
 			<p>
 				{nonprofit.name} has not added bank deposit info to Every.org yet, so we
-				currently grant to them through Network for Good, who charges a 2.25%
+				currently grant to them through For Good, who charges a 1.5%
 				disbursement fee.
 			</p>
 		);
