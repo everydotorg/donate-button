@@ -32,7 +32,7 @@ export function getDisbursementDescription(nonprofit: Nonprofit) {
 
 	return (
 		<span>
-			We then partner with {isPayPal ? 'PayPal Grants' : 'Network for Good'} to
+			We then partner with {isPayPal ? 'PayPal Grants' : 'For Good'} to
 			grant to {nonprofit.name} on a{' '}
 			<a
 				className={faqLinkCss}
