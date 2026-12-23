@@ -58,5 +58,8 @@ export interface WidgetConfig {
 
 	code?: string;
 
+	/** Donate link parameters to pass on to every.org */
+	linkParams?: Record<string, string>;
+
 	staging?: boolean;
 }

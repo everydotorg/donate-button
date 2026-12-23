@@ -31,6 +31,7 @@ export enum DonateUrlParameters {
 
 	SHARE_INFO = 'share_info',
 	NO_EXIT = 'no_exit',
+	ENTRY_POINT = 'entry_point',
 
 	SUCCESS_URL = 'success_url',
 

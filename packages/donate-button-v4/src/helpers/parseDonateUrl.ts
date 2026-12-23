@@ -53,9 +53,40 @@ function intFromString(string?: string | null) {
 	return Number.isNaN(number) ? undefined : number;
 }
 
+/** Present means true, unless it's 0 or false */
 function booleanFromString(string?: string | null) {
-	if (!string) return;
-	return string === 'true';
+	if (string === null || string === undefined) return;
+	return string !== '0' && string.toLowerCase() !== 'false';
+}
+
+/** Link parameters the widget sets itself or doesn't support */
+const NOT_PASSED_THROUGH: string[] = [
+	DonateUrlParameters.METHOD,
+	DonateUrlParameters.AMOUNT,
+	DonateUrlParameters.FREQUENCY,
+	DonateUrlParameters.STOCK_AMOUNT,
+	DonateUrlParameters.STOCK_SYMBOL,
+	DonateUrlParameters.CRYPTO_AMOUNT,
+	DonateUrlParameters.CRYPTO_CURRENCY,
+	DonateUrlParameters.GIFT_CARD_CODE,
+	DonateUrlParameters.PRIVATE_NOTE,
+	DonateUrlParameters.PUBLIC_TESTIMONY,
+	DonateUrlParameters.CUSTOM_FIELD_RESPONSES,
+	DonateUrlParameters.REQUIRE_SHARE_INFO,
+	DonateUrlParameters.NO_EXIT,
+	DonateUrlParameters.SUCCESS_URL,
+	DonateUrlParameters.EXIT_URL,
+	DonateUrlParameters.ENTRY_POINT,
+	UTM_QUERY_PARAM.utm_campaign,
+	UTM_QUERY_PARAM.utm_medium
+];
+
+function getLinkParams(searchParameters: URLSearchParams) {
+	return Object.fromEntries(
+		Array.from(searchParameters.entries()).filter(
+			([key]) => !NOT_PASSED_THROUGH.includes(key)
+		)
+	);
 }
 
 function removeEmptyValues<T extends Record<string, unknown>>(object: T): T {
@@ -143,6 +174,7 @@ export function parseDonateUrl(
 		webhookToken,
 		partnerMetadata,
 		code,
+		linkParams: getLinkParams(searchParameters),
 		staging
 	});
 }
