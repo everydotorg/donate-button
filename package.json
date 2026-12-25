@@ -1,32 +1,32 @@
 {
-  "scripts": {
-    "build:donateButton": "yarn workspace @everydotorg/donate-button build && cp -r packages/donate-button/dist ./docs",
-    "build:donateButtonNext": "yarn workspace @everydotorg/donate-button-next build && cp -r packages/donate-button-next/dist ./docs",
-    "build:donateButtonV4": "yarn workspace @everydotorg/donate-button-v4 build && cp -r packages/donate-button-v4/dist ./docs",
-    "build:donateEmbed": "yarn workspace @everydotorg/donate-embed build && cp -r packages/donate-embed/dist ./docs",
-    "build": "yarn build:donateButtonV4 && yarn build:donateEmbed",
-    "lint": "yarn workspace @everydotorg/donate-button-v4 lint && yarn workspace @everydotorg/donate-embed lint",
-    "lint:fix": "yarn workspaces @everydotorg/donate-button-v4 lint:fix",
-    "test": "yarn concurrently -n 'api,website-next,common,partner-api' 'yarn workspace @everydotorg/donate-button-cloudflare-worker test'  'yarn workspace @everydotorg/donate-button test'  'yarn workspace @everydotorg/donate-button-next test' 'yarn workspace @everydotorg/donate-button-v4 test'",
-    "postinstall": "patch-package"
-  },
-  "private": true,
-  "engines": {
-    "node": "24.x"
-  },
-  "workspaces": [
-    "packages/cloudflare-worker",
-    "packages/donate-button",
-    "packages/donate-button-next",
-    "packages/donate-button-v4",
-    "packages/donate-embed"
-  ],
-  "devDependencies": {
-    "concurrently": "^7.1.0",
-    "patch-package": "^6.4.7",
-    "postinstall-postinstall": "^2.1.0",
-    "prettier": "^2.2.1",
-    "xo": "^0.48.0"
-  },
-  "packageManager": "yarn@3.6.1"
+	"scripts": {
+		"build:donateButton": "yarn workspace @everydotorg/donate-button build && cp -r packages/donate-button/dist ./docs",
+		"build:donateButtonNext": "yarn workspace @everydotorg/donate-button-next build && cp -r packages/donate-button-next/dist ./docs",
+		"build:donateButtonV4": "node scripts/ci-meta.cjs && yarn workspace @everydotorg/donate-button-v4 build && cp -r packages/donate-button-v4/dist ./docs && node scripts/ci-meta.cjs",
+		"build:donateEmbed": "yarn workspace @everydotorg/donate-embed build && cp -r packages/donate-embed/dist ./docs",
+		"build": "node scripts/ci-meta.cjs && yarn build:donateButtonV4 && yarn build:donateEmbed && node scripts/ci-meta.cjs",
+		"lint": "yarn workspace @everydotorg/donate-button-v4 lint && yarn workspace @everydotorg/donate-embed lint",
+		"lint:fix": "yarn workspaces @everydotorg/donate-button-v4 lint:fix",
+		"test": "yarn concurrently -n 'api,website-next,common,partner-api' 'yarn workspace @everydotorg/donate-button-cloudflare-worker test'  'yarn workspace @everydotorg/donate-button test'  'yarn workspace @everydotorg/donate-button-next test' 'yarn workspace @everydotorg/donate-button-v4 test'",
+		"postinstall": "patch-package && node scripts/ci-meta.cjs"
+	},
+	"private": true,
+	"engines": {
+		"node": "24.x"
+	},
+	"workspaces": [
+		"packages/cloudflare-worker",
+		"packages/donate-button",
+		"packages/donate-button-next",
+		"packages/donate-button-v4",
+		"packages/donate-embed"
+	],
+	"devDependencies": {
+		"concurrently": "^7.1.0",
+		"patch-package": "^6.4.7",
+		"postinstall-postinstall": "^2.1.0",
+		"prettier": "^2.2.1",
+		"xo": "^0.48.0"
+	},
+	"packageManager": "yarn@3.6.1"
 }
