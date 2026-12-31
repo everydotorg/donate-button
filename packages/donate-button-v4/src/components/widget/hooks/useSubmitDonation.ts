@@ -63,10 +63,10 @@ export const useSubmitDonation = ({
 				return;
 			}
 
-			const customFieldResponses =
-				Object.keys(customFieldValues).length > 0
-					? JSON.stringify(customFieldValues)
-					: undefined;
+			// Sent even if empty, since optional fields can be left blank
+			const customFieldResponses = customization?.fields?.length
+				? JSON.stringify(customFieldValues)
+				: undefined;
 
 			const baseParameters = {
 				methods: [selectedPaymentMethod],
@@ -80,6 +80,8 @@ export const useSubmitDonation = ({
 				designation,
 				requireShareInfo,
 				customFieldResponses,
+				code: config.code,
+				linkParams: config.linkParams,
 				staging
 			};
 			switch (selectedPaymentMethod) {

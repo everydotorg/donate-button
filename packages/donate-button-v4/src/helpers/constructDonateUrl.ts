@@ -23,6 +23,9 @@ interface BaseUrlParams {
 	designation?: string;
 	requireShareInfo?: boolean;
 	customFieldResponses?: string;
+	code?: string;
+	/** Parameters of the donate link that opened the widget */
+	linkParams?: Record<string, string>;
 	staging?: boolean;
 	/** Route under the donate hash, e.g. `daf/manual` -> `#/donate/daf/manual` */
 	route?: string;
@@ -103,7 +106,9 @@ function getBaseParams({
 	partnerMetadata,
 	designation,
 	requireShareInfo,
-	customFieldResponses
+	customFieldResponses,
+	code,
+	linkParams = {}
 }: Pick<
 	BaseUrlParams,
 	| 'nonprofitSlug'
@@ -117,10 +122,13 @@ function getBaseParams({
 	| 'designation'
 	| 'requireShareInfo'
 	| 'customFieldResponses'
+	| 'code'
+	| 'linkParams'
 >) {
 	const utmParams = getUTMParamsFromPageUrl();
 
 	return {
+		...linkParams,
 		[DonateUrlParameters.METHOD]: methods?.join(','),
 		[DonateUrlParameters.NO_EXIT]: noExit ?? 1,
 		[DonateUrlParameters.PRIVATE_NOTE]: privateNote,
@@ -130,6 +138,7 @@ function getBaseParams({
 		[DonateUrlParameters.DESIGNATION]: designation,
 		[DonateUrlParameters.REQUIRE_SHARE_INFO]: requireShareInfo,
 		[DonateUrlParameters.CUSTOM_FIELD_RESPONSES]: customFieldResponses,
+		[DonateUrlParameters.CODE]: code,
 		[UTM_QUERY_PARAM.utm_campaign]: 'donate-button',
 		[UTM_QUERY_PARAM.utm_source]: utmSource ?? nonprofitSlug,
 		[UTM_QUERY_PARAM.utm_medium]: UTM_MEDIUM,

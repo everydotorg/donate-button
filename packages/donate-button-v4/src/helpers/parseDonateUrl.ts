@@ -53,9 +53,32 @@ function intFromString(string?: string | null) {
 	return Number.isNaN(number) ? undefined : number;
 }
 
+/** Present means true, unless it's 0 or false */
 function booleanFromString(string?: string | null) {
-	if (!string) return;
-	return string === 'true';
+	if (string === null || string === undefined) return;
+	return string !== '0' && string.toLowerCase() !== 'false';
+}
+
+/** Link parameters that aren't copied as is */
+const NOT_PASSED_THROUGH: string[] = [
+	DonateUrlParameters.AMOUNT,
+	DonateUrlParameters.FREQUENCY,
+	DonateUrlParameters.STOCK_AMOUNT,
+	DonateUrlParameters.STOCK_SYMBOL,
+	DonateUrlParameters.CRYPTO_AMOUNT,
+	DonateUrlParameters.CRYPTO_CURRENCY,
+	DonateUrlParameters.GIFT_CARD_CODE,
+	DonateUrlParameters.SUCCESS_URL,
+	DonateUrlParameters.EXIT_URL,
+	DonateUrlParameters.ENTRY_POINT
+];
+
+function getLinkParams(searchParameters: URLSearchParams) {
+	return Object.fromEntries(
+		Array.from(searchParameters.entries()).filter(
+			([key]) => !NOT_PASSED_THROUGH.includes(key)
+		)
+	);
 }
 
 function removeEmptyValues<T extends Record<string, unknown>>(object: T): T {
@@ -143,6 +166,7 @@ export function parseDonateUrl(
 		webhookToken,
 		partnerMetadata,
 		code,
+		linkParams: getLinkParams(searchParameters),
 		staging
 	});
 }
