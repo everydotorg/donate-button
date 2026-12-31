@@ -59,9 +59,8 @@ function booleanFromString(string?: string | null) {
 	return string !== '0' && string.toLowerCase() !== 'false';
 }
 
-/** Link parameters the widget sets itself or doesn't support */
+/** Link parameters that aren't copied as is */
 const NOT_PASSED_THROUGH: string[] = [
-	DonateUrlParameters.METHOD,
 	DonateUrlParameters.AMOUNT,
 	DonateUrlParameters.FREQUENCY,
 	DonateUrlParameters.STOCK_AMOUNT,
@@ -69,16 +68,9 @@ const NOT_PASSED_THROUGH: string[] = [
 	DonateUrlParameters.CRYPTO_AMOUNT,
 	DonateUrlParameters.CRYPTO_CURRENCY,
 	DonateUrlParameters.GIFT_CARD_CODE,
-	DonateUrlParameters.PRIVATE_NOTE,
-	DonateUrlParameters.PUBLIC_TESTIMONY,
-	DonateUrlParameters.CUSTOM_FIELD_RESPONSES,
-	DonateUrlParameters.REQUIRE_SHARE_INFO,
-	DonateUrlParameters.NO_EXIT,
 	DonateUrlParameters.SUCCESS_URL,
 	DonateUrlParameters.EXIT_URL,
-	DonateUrlParameters.ENTRY_POINT,
-	UTM_QUERY_PARAM.utm_campaign,
-	UTM_QUERY_PARAM.utm_medium
+	DonateUrlParameters.ENTRY_POINT
 ];
 
 function getLinkParams(searchParameters: URLSearchParams) {
